@@ -49,7 +49,7 @@
     enrollBtn.setAttribute('aria-disabled', 'true');
     enrollBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      enrollNote.textContent = 'Înscrierile s-au încheiat. Ne vedem la ediția următoare! ✨';
+      enrollNote.textContent = 'Înscrierile încep pe 29 noiembrie. Revino atunci!';
       enrollNote.style.color = 'var(--fire)';
     });
   } else if (agree && enrollBtn && enrollNote){
