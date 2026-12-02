@@ -71,7 +71,7 @@
       <div class="hero-slot">
         <div class="hero-frame">
           <img class="hero-poster" src="in-his-presence.jpg"
-               alt="In His Presence — Rise Up, 30 decembrie – 3 ianuarie, Liceul Integritas"
+               alt="In His Presence — Rise Up, 30 decembrie – 3 ianuarie, Liceul Internațional Integritas, Târgu Mureș"
                width="1600" height="900" fetchpriority="high">
         </div>
       </div>
@@ -87,6 +87,25 @@
     <div class="scroll-hint">Coboară<i></i></div>
   </div>
 </header>
+
+<!-- ═══════════ INVITAȚIA (clip) ═══════════ -->
+<!-- ✏️ EDITEAZĂ — CLIPUL: e pe YouTube, unlisted. Ca să schimbi clipul,
+     pune ID-ul nou în data-yt (partea de după youtu.be/) și altă copertă în <img>. -->
+<section class="block" id="invitatie">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Invitația</span>
+      <h2>Ce mai aștepți?</h2>
+      <p>Un minut despre tabără. 30 decembrie – 3 ianuarie, la Liceul Internațional Integritas din Târgu Mureș.</p>
+    </div>
+    <div class="clip reveal">
+      <button class="clip-play" type="button" data-yt="VpDNd3lp_Ac" aria-label="Pornește clipul invitației">
+        <img src="invitatie-poster.jpg" alt="Clipul invitației Rise Up: Nu știi ce să faci de Revelion?" width="1600" height="900" loading="lazy">
+        <span class="clip-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      </button>
+    </div>
+  </div>
+</section>
 
 <!-- ═══════════ MISIUNE ═══════════ -->
 <section class="block" id="misiune">
@@ -115,7 +134,14 @@
     <div class="cta-band reveal">
       <span class="pill">Locuri limitate</span>
       <h2 class="fire-text" style="margin-top:18px">Vino la Rise Up</h2>
-      <p>Înscrierile încep pe <strong>29 noiembrie</strong>. Până atunci, citește regulamentul taberei.</p>
+      <p id="enroll-lead">Înscrierile se deschid <strong>azi, 2 decembrie, la ora 20:00</strong>. Până atunci, citește regulamentul.</p>
+
+      <div class="enroll-timer" id="enroll-timer" hidden aria-live="off">
+        <span class="t-days"><b data-u="d">00</b><i>zile</i></span>
+        <span><b data-u="h">00</b><i>ore</i></span>
+        <span><b data-u="m">00</b><i>min</i></span>
+        <span><b data-u="s">00</b><i>sec</i></span>
+      </div>
 
       <div class="enroll">
         <a class="btn btn-ghost" href="regulament.html" target="_blank" rel="noopener">
@@ -130,15 +156,15 @@
         </label>
 
         <!-- ✏️ EDITEAZĂ — ÎNSCRIERE:
-             Înscrierile sunt ÎNCHISE: butonul e blocat și nu are niciun link.
-             Ca să redeschizi, scoate data-closed="true" și pune linkul în data-href="...". -->
-        <a class="btn btn-fire" id="enroll-btn" href="#" data-closed="true" aria-disabled="true">
-          3. Înscrieri din 29 noiembrie
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+             Linkul formularului stă în data-href, ora deschiderii în data-opens
+             (ora României, +02:00). Până la ora aceea butonul e blocat și
+             cronometrul de deasupra numără invers. -->
+        <a class="btn btn-fire" id="enroll-btn" href="#" data-opens="2026-12-02T20:00:00+02:00" data-href="https://docs.google.com/forms/d/e/1FAIpQLSdu5YoHFZw-Fy1kmYE85yQJoytJJVSXTI2tel2uSw3JTK5Ugw/viewform" aria-disabled="true">
+          3. Înscrie-te la tabără
         </a>
       </div>
 
-      <p class="cta-note" id="enroll-note">Înscrierile încep pe 29 noiembrie.</p>
+      <p class="cta-note" id="enroll-note">Butonul se deblochează singur la ora 20:00.</p>
     </div>
   </div>
 </section>

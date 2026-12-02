@@ -883,3 +883,28 @@ html.vz-activ #nav{transition:opacity .2s var(--ease)}
   .up-cine{display:none}
   .nav-admin .nav-right{gap:10px}
 }
+
+/* ─────────── INVITAȚIA (clip YouTube, se încarcă doar la click) ─────────── */
+.clip{max-width:940px;margin:0 auto;aspect-ratio:16/9;position:relative;border-radius:18px;overflow:hidden;
+  border:1px solid var(--card-brd);box-shadow:var(--shadow);background:#000}
+.clip-play{all:unset;display:block;width:100%;height:100%;cursor:pointer;position:relative}
+.clip-play img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
+.clip-play:hover img{transform:scale(1.02);filter:brightness(.88)}
+.clip-btn{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--accent-ink);
+  box-shadow:0 0 0 10px rgba(159,198,245,.18);transition:transform .35s var(--ease),box-shadow .35s}
+.clip-btn svg{width:34px;height:34px;fill:currentColor;margin-left:4px}
+.clip-play:hover .clip-btn{transform:scale(1.08);box-shadow:0 0 0 16px rgba(159,198,245,.14)}
+.clip-play:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.clip iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:600px){.clip{border-radius:12px}.clip-btn{width:64px;height:64px;margin:-32px 0 0 -32px}.clip-btn svg{width:26px;height:26px}}
+@media (prefers-reduced-motion:reduce){.clip-play img,.clip-btn{transition:none}.clip-play:hover img{transform:none}}
+
+/* ─── cronometrul până la deschiderea înscrierilor ─── */
+.enroll-timer{display:flex;justify-content:center;gap:clamp(10px,2vw,18px);margin:26px auto 4px}
+.enroll-timer[hidden]{display:none}
+.enroll-timer span{display:flex;flex-direction:column;align-items:center;min-width:clamp(64px,10vw,92px);
+  padding:14px 8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.enroll-timer span[hidden]{display:none}
+.enroll-timer b{font-family:var(--display);font-size:clamp(32px,5vw,48px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.enroll-timer i{font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);margin-top:8px}

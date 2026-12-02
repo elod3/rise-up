@@ -43,43 +43,83 @@
   const agree = document.getElementById('agree-check');
   const enrollBtn = document.getElementById('enroll-btn');
   const enrollNote = document.getElementById('enroll-note');
-  const enrollClosed = enrollBtn && enrollBtn.dataset.closed === 'true';
-  if (enrollClosed){
-    /* Înscrieri închise: butonul rămâne blocat, oricât ai bifa. */
-    enrollBtn.setAttribute('aria-disabled', 'true');
+  /* Ora la care se deschid înscrierile stă în data-opens pe buton. Până
+     atunci butonul e blocat și cronometrul numără invers; la zero se
+     deblochează singur, fără reîncărcare. */
+  const timer = document.getElementById('enroll-timer');
+  const opensAt = enrollBtn && enrollBtn.dataset.opens ? Date.parse(enrollBtn.dataset.opens) : 0;
+  const isOpen = () => !opensAt || Date.now() >= opensAt;
+  const openLabel = enrollBtn ? enrollBtn.textContent.trim() : '';
+
+  const setState = () => {
+    if (!enrollBtn || !enrollNote) return;
+    if (!isOpen()){
+      enrollBtn.setAttribute('aria-disabled', 'true');
+      enrollBtn.textContent = '3. Înscrieri de la ora 20:00';
+      enrollNote.textContent = 'Butonul se deblochează singur la ora 20:00.';
+      return;
+    }
+    if (timer) timer.hidden = true;
+    const lead = document.getElementById('enroll-lead');
+    if (lead) lead.innerHTML = 'Înscrierile sunt <strong>deschise</strong>. Citește regulamentul, bifează acordul și completează formularul.';
+    enrollBtn.textContent = openLabel;
+    const ok = agree && agree.checked;
+    enrollBtn.setAttribute('aria-disabled', String(!ok));
+    enrollNote.style.color = '';
+    enrollNote.textContent = ok
+      ? 'Gata! Acum poți apăsa „Înscrie-te la tabără".'
+      : 'Bifează că ești de acord cu regulamentul ca să poți continua.';
+  };
+
+  if (timer && opensAt && !isOpen()){
+    const cells = timer.querySelectorAll('[data-u]');
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const left = Math.max(0, opensAt - Date.now());
+      const t = Math.floor(left / 1000);
+      const v = { d: Math.floor(t / 86400), h: Math.floor(t / 3600) % 24, m: Math.floor(t / 60) % 60, s: t % 60 };
+      cells.forEach((c) => { c.textContent = pad(v[c.dataset.u]); });
+      timer.querySelector('.t-days').hidden = v.d === 0;
+      if (left === 0){ clearInterval(iv); setState(); }
+    };
+    timer.hidden = false;
+    const iv = setInterval(tick, 1000);
+    tick();
+  }
+
+  if (agree && enrollBtn && enrollNote){
+    setState();
+    agree.addEventListener('change', setState);
     enrollBtn.addEventListener('click', (e) => {
       e.preventDefault();
-      enrollNote.textContent = 'Înscrierile încep pe 29 noiembrie. Revino atunci!';
-      enrollNote.style.color = 'var(--fire)';
-    });
-  } else if (agree && enrollBtn && enrollNote){
-    agree.addEventListener('change', () => {
-      const ok = agree.checked;
-      enrollBtn.setAttribute('aria-disabled', String(!ok));
-      enrollNote.style.color = '';
-      enrollNote.textContent = ok
-        ? 'Gata! Acum poți apăsa „Înscrie-te la tabără".'
-        : 'Bifează că ești de acord cu regulamentul ca să poți continua.';
-    });
-    enrollBtn.addEventListener('click', (e) => {
+      if (!isOpen()){
+        enrollNote.textContent = 'Înscrierile se deschid la ora 20:00. Revino atunci!';
+        enrollNote.style.color = 'var(--fire)';
+        return;
+      }
       if (enrollBtn.getAttribute('aria-disabled') === 'true'){
-        e.preventDefault();
         const box = agree.closest('.agree');
         box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
         enrollNote.textContent = 'Trebuie să citești regulamentul și să bifezi acordul mai întâi.';
         enrollNote.style.color = 'var(--fire)';
         return;
       }
-      const url = enrollBtn.dataset.href;
-      e.preventDefault();
-      if (!url){
-        enrollNote.textContent = 'Linkul de înscriere va fi disponibil în curând. Mulțumim! ✨';
-        enrollNote.style.color = 'var(--fire)';
-      } else {
-        window.open(url, '_blank', 'noopener');
-      }
+      window.open(enrollBtn.dataset.href, '_blank', 'noopener');
     });
   }
+
+  /* ─────────── CLIPUL INVITAȚIEI ───────────
+     YouTube se încarcă abia când cineva apasă play, ca pagina să rămână ușoară. */
+  document.querySelectorAll('.clip-play').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + btn.dataset.yt + '?autoplay=1&rel=0&playsinline=1';
+      f.title = 'Invitație Rise Up';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+    }, { once: true });
+  });
 
   /* ─────────── REVEAL LA SCROLL ─────────── */
   const reveals = document.querySelectorAll('.reveal');
