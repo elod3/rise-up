@@ -321,27 +321,20 @@ section.block{position:relative;padding:clamp(80px,12vh,140px) clamp(20px,4vw,46
 }
 .detail-card .map-link:hover{border-color:var(--fire);gap:12px}
 
-/* ─────────── INVITAT SPECIAL ─────────── */
-/* Poza decupată din afiș: se topește jos și în lateral, ca pe afiș, ca să nu
-   pară un om lipit într-un dreptunghi. Lumina din spate e aceeași idee. */
-.guest{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
-.guest-photo{position:relative;align-self:end}
-.guest-photo img{
-  position:relative;z-index:2;width:100%;height:auto;
-  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
-  mask-composite:intersect;
+/* ─────────── INVITAT SPECIAL + AFIȘ ─────────── */
+/* Afișul ediției, cel trimis de organizatori, stă ca un afiș: ramă subțire,
+   umbră, ușor ridicat la hover. Nu-l tăiem și nu-l punem în fundal. */
+.guest{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:clamp(26px,5vw,72px);align-items:center}
+.guest-poster img{
+  width:100%;height:auto;border-radius:14px;
+  border:1px solid var(--card-brd);box-shadow:var(--shadow);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
 }
-.guest-halo{
-  position:absolute;z-index:1;left:50%;bottom:26%;transform:translateX(-50%);
-  width:78%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,var(--ember),transparent 64%);
-}
+.guest-poster a:hover img{transform:translateY(-6px);box-shadow:0 34px 70px -24px rgba(0,0,0,.8)}
 .guest-txt h2{font-size:clamp(40px,6vw,74px);margin:14px 0 6px}
 .guest-org{color:var(--fire);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
 .guest-txt p{color:var(--ink-soft);font-weight:400;margin-bottom:14px;max-width:46ch}
-.guest-txt .verse{display:block;margin-top:24px;padding-left:18px;border-left:2px solid var(--line)}
+.guest-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 
 /* ─────────── PARTICIPARE — pachete + locații ─────────── */
 #participare{background:var(--band)}
@@ -535,10 +528,10 @@ footer{border-top:1px solid var(--card-brd);padding:60px clamp(20px,4vw,46px) 36
   #nav:not(.nav-admin) .nav-right{gap:13px}
   #nav:not(.nav-admin) #burger{margin-left:auto}
   .mis-grid{grid-template-columns:1fr;gap:36px}
-  .guest{grid-template-columns:1fr;gap:10px;text-align:center}
-  .guest-photo{max-width:340px;margin:0 auto}
-  .guest-txt p,.guest-txt .verse{margin-left:auto;margin-right:auto}
-  .guest-txt .verse{border-left:0;padding-left:0}
+  .guest{grid-template-columns:1fr;gap:28px;text-align:center}
+  .guest-poster{max-width:380px;margin:0 auto}
+  .guest-txt p{margin-left:auto;margin-right:auto}
+  .guest-ctas{justify-content:center}
   .venues{grid-template-columns:1fr}
   .fee{grid-template-columns:1fr;align-items:start}
   .fee-rates{justify-content:flex-start;gap:26px}
