@@ -319,6 +319,7 @@ section.block{position:relative;padding:clamp(80px,12vh,140px) clamp(20px,4vw,46
   display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--fire);font-weight:700;
   font-size:14px;white-space:nowrap;border-bottom:1px solid transparent;transition:border-color .3s,gap .3s;
 }
+.detail-card .map-link svg{width:15px;height:15px;flex:none}
 .detail-card .map-link:hover{border-color:var(--fire);gap:12px}
 
 /* ─────────── INVITAT SPECIAL + AFIȘ ─────────── */
