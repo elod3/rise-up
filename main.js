@@ -67,7 +67,7 @@
     enrollBtn.setAttribute('aria-disabled', String(!ok));
     enrollNote.style.color = '';
     enrollNote.textContent = ok
-      ? 'Gata! Acum poți apăsa „Înscrie-te la tabără".'
+      ? 'Gata! Acum poți apăsa „Înscrie-te la congres".'
       : 'Bifează că ești de acord cu regulamentul ca să poți continua.';
   };
 
@@ -107,6 +107,30 @@
       window.open(enrollBtn.dataset.href, '_blank', 'noopener');
     });
   }
+
+  /* ─────────── DESCĂRCAREA AFIȘULUI ───────────
+     Pe multe telefoane atributul „download" e ignorat: fișierul se deschide
+     în loc să se salveze. Îl luăm noi ca blob și îl salvăm cu numele lui. */
+  document.querySelectorAll('a[download]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const nume = a.getAttribute('download') || a.getAttribute('href').split('/').pop();
+      fetch(a.href, { cache: 'no-store' })
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+        .then((blob) => {
+          const url = URL.createObjectURL(blob);
+          const t = document.createElement('a');
+          t.href = url;
+          t.download = nume;
+          document.body.appendChild(t);
+          t.click();
+          t.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+        })
+        .catch(() => window.open(a.href, '_blank', 'noopener'));
+    });
+  });
 
   /* ─────────── CLIPUL INVITAȚIEI ───────────
      YouTube se încarcă abia când cineva apasă play, ca pagina să rămână ușoară. */
