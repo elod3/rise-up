@@ -317,9 +317,58 @@ section.block{position:relative;padding:clamp(80px,12vh,140px) clamp(20px,4vw,46
 .detail-card p{color:var(--ink-dim);font-size:15.5px;margin-bottom:6px}
 .detail-card .map-link{
   display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--fire);font-weight:700;
-  font-size:14px;border-bottom:1px solid transparent;transition:border-color .3s,gap .3s;
+  font-size:14px;white-space:nowrap;border-bottom:1px solid transparent;transition:border-color .3s,gap .3s;
 }
 .detail-card .map-link:hover{border-color:var(--fire);gap:12px}
+
+/* ─────────── INVITAT SPECIAL ─────────── */
+/* Poza decupată din afiș: se topește jos și în lateral, ca pe afiș, ca să nu
+   pară un om lipit într-un dreptunghi. Lumina din spate e aceeași idee. */
+.guest{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.guest-photo{position:relative;align-self:end}
+.guest-photo img{
+  position:relative;z-index:2;width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);
+  mask-composite:intersect;
+}
+.guest-halo{
+  position:absolute;z-index:1;left:50%;bottom:26%;transform:translateX(-50%);
+  width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--ember),transparent 64%);
+}
+.guest-txt h2{font-size:clamp(40px,6vw,74px);margin:14px 0 6px}
+.guest-org{color:var(--fire);font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:20px}
+.guest-txt p{color:var(--ink-soft);font-weight:400;margin-bottom:14px;max-width:46ch}
+.guest-txt .verse{display:block;margin-top:24px;padding-left:18px;border-left:2px solid var(--line)}
+
+/* ─────────── PARTICIPARE — pachete + locații ─────────── */
+#participare{background:var(--band)}
+/* Lista de tarife: un rând pe pachet, ca într-o fișă de preț, nu trei
+   cartonașe egale. Pachetul integral e cel mare, pentru că e cel real. */
+.fees{max-width:900px;margin:0 auto clamp(26px,4vw,40px);display:flex;flex-direction:column;gap:12px}
+.fee{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:14px clamp(20px,4vw,56px);
+  background:var(--card);border:1px solid var(--card-brd);border-radius:var(--radius);
+  padding:22px clamp(22px,3vw,34px);
+  transition:border-color .4s,background .4s,transform .4s var(--ease);
+}
+.fee:hover{border-color:var(--line);background:var(--card-hover);transform:translateX(5px)}
+.fee-lg{padding:clamp(28px,3.6vw,40px) clamp(24px,3.4vw,40px);border-color:var(--line)}
+.fee-what h3{font-size:21px;margin-bottom:5px}
+.fee-lg .fee-what h3{font-size:clamp(26px,3.2vw,34px);margin-bottom:8px}
+.fee-what p{color:var(--ink-dim);font-size:15px;line-height:1.55;max-width:46ch}
+.fee-rates{display:flex;gap:clamp(18px,3vw,38px);flex-wrap:wrap;align-items:flex-end}
+.rate{
+  display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;
+  font-size:13px;color:var(--ink-dim);white-space:nowrap;
+}
+.rate b{font-family:var(--display);font-weight:700;font-size:38px;color:var(--ink);letter-spacing:-.02em}
+.fee-lg .rate b{font-size:clamp(40px,5vw,54px)}
+.rate i{font-style:normal;font-size:12.5px;letter-spacing:.06em;color:var(--ink-dim);margin-top:4px}
+.venues{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,30px)}
 
 /* ─────────── ÎNSCRIERI ─────────── */
 #inscriere{position:relative;overflow:hidden;text-align:center}
@@ -486,6 +535,16 @@ footer{border-top:1px solid var(--card-brd);padding:60px clamp(20px,4vw,46px) 36
   #nav:not(.nav-admin) .nav-right{gap:13px}
   #nav:not(.nav-admin) #burger{margin-left:auto}
   .mis-grid{grid-template-columns:1fr;gap:36px}
+  .guest{grid-template-columns:1fr;gap:10px;text-align:center}
+  .guest-photo{max-width:340px;margin:0 auto}
+  .guest-txt p,.guest-txt .verse{margin-left:auto;margin-right:auto}
+  .guest-txt .verse{border-left:0;padding-left:0}
+  .venues{grid-template-columns:1fr}
+  .fee{grid-template-columns:1fr;align-items:start}
+  .fee-rates{justify-content:flex-start;gap:26px}
+  .rate{align-items:flex-start}
+  .rate b{font-size:34px}
+  .fee-lg .rate b{font-size:40px}
   .foot-grid{grid-template-columns:1fr;gap:30px}
   .hero-ctas .btn{flex:1;justify-content:center;min-width:160px}
 }
